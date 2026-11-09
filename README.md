@@ -1,16 +1,35 @@
-# React + Vite
+# Folio Academic Calendar
+## Project Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Folio Academic Calendar is a prototype developed for our Human-Computer Interaction (HCI) course at Georgia Southern University.
 
-Currently, two official plugins are available:
+The goal of this project is to demonstrate how an integrated academic calendar could improve assignment organization and communication between students and professors within Folio.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project is intended to be a basic interactive prototype rather than a fully functional application.
 
-## React Compiler
+## How to Run the Project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js
+- npm
+Installation
+1. Clone the GitHub repository.
+2. Open the project folder in Visual Studio Code.
+3. Open a terminal in the project directory.
+4. Install the required dependencies:
+npm install
+6. Start the development server:
+npm run dev
+8. Open the local URL displayed in the terminal to view the application.
 
-## Expanding the ESLint configuration
+## Features
+### Student View
+- View upcoming assignments, quizzes, and exams on a calendar.
+- See assignment due dates across multiple courses.
+- Distinguish assignments using color-coded importance levels.
+- Filter assignments by course or assignment type.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Professor View
+- View assignments for their courses on a calendar.
+- Add assignments and set due dates.
+- Modify existing assignment details.
+- Set assignment importance and visibility for students.

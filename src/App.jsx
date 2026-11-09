@@ -88,6 +88,26 @@ function App() {
         />
       </div>
     </div>
+    <div style={{
+  display: 'flex',
+  gap: '15px',
+  marginBottom: '20px',
+  alignItems: 'center'
+}}>
+  <strong>Assignment Priority:</strong>
+
+  <span style={{ color: '#dc2626' }}>
+     Critical
+  </span>
+
+  <span style={{ color: '#d97706' }}>
+     Standard
+  </span>
+
+  <span style={{ color: '#16a34a' }}>
+     Minor
+  </span>
+</div>
   );
 }
 

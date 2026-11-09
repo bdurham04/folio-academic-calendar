@@ -2,53 +2,237 @@
 import { useState } from 'react';
 import { Scheduler } from 'calendarkit-pro';
 
+// Sample assignment data
 const sampleEvents = [
-  {id: '1', 
-   title: 'HCI Project Due',
-   start: new Date(2026, 10, 12),
-   end: new Date(2026, 10, 13),
-   allDay: true,
-   priority: 'Critical',
+  {
+    id: '1',
+    title: 'HCI Project Due',
+    course: 'CSCI 4439',
+    start: new Date(2026, 10, 12),
+    end: new Date(2026, 10, 13),
+    allDay: true,
+    priority: 'Critical',
   },
   {
     id: '2',
     title: 'Networking Exam',
+    course: 'CSCI 4439',
     start: new Date(2026, 10, 16),
     end: new Date(2026, 10, 17),
     allDay: true,
     priority: 'Critical',
   },
   {
-    id: '1',
-    title: 'HCI Project Due',
-    start: new Date(2026, 10, 12),
-    end: new Date(2026, 10, 13),
-    allDay: true,
-  },
-  {
     id: '3',
     title: 'Game Programming Assignment',
+    course: 'CSCI 4439',
     start: new Date(2026, 10, 19),
     end: new Date(2026, 10, 20),
     allDay: true,
     priority: 'Standard',
   },
-  {
-    id: '2',
-    title: 'Networking Exam',
-    start: new Date(2026, 10, 16),
-    end: new Date(2026, 10, 17),
-    allDay: true,
-  },
-  {
-    id: '3',
-    title: 'Game Programming Assignment',
-    start: new Date(2026, 10, 19),
-    end: new Date(2026, 10, 20),
-    allDay: true,
-  },
-]; 
+];
 
+// Student calendar
+
+function StudentView({ events }) {
+  const [selectedCourse, setSelectedCourse] = useState('all');
+  const [showColorSettings, setShowColorSettings] = useState(false);
+
+  // Default priority colors
+  const [priorityColors, setPriorityColors] = useState({
+    Critical: '#dc2626',
+    Standard: '#f97316',
+    Minor: '#eab308',
+  });
+
+  // Update a priority color
+  const changePriorityColor = (priority, color) => {
+    setPriorityColors((previous) => ({
+      ...previous,
+      [priority]: color,
+    }));
+  };
+
+  // Filter assignments by class and apply priority colors
+  const filteredEvents = events
+    .filter(
+      (event) =>
+        selectedCourse === 'all' ||
+        event.course === selectedCourse
+    )
+    .map((event) => ({
+      ...event,
+      color: priorityColors[event.priority] || priorityColors.Standard,
+    }));
+
+  return (
+    <div>
+      <h2>Student Calendar</h2>
+
+      <div style={{ marginBottom: '15px' }}>
+        <label htmlFor="course-filter">
+          Select Class:{' '}
+        </label>
+
+        <select
+          id="course-filter"
+          value={selectedCourse}
+          onChange={(e) => setSelectedCourse(e.target.value)}
+        >
+          <option value="all">All Classes</option>
+          <option value="CSCI 4439">CSCI 4439 - HCI</option>
+        </select>
+      </div>
+
+      <div style={{ height: '700px' }}>
+        <Scheduler
+          events={filteredEvents}
+          readOnly={true}
+        />
+      </div>
+
+      {/* Priority legend */}
+      <div
+        style={{
+          display: 'flex',
+          gap: '20px',
+          alignItems: 'center',
+          marginTop: '20px',
+          flexWrap: 'wrap',
+        }}
+      >
+        <strong>Assignment Priority:</strong>
+
+        {Object.entries(priorityColors).map(([priority, color]) => (
+          <span
+            key={priority}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
+          >
+            <span
+              style={{
+                backgroundColor: color,
+                width: '14px',
+                height: '14px',
+                borderRadius: '4px',
+                display: 'inline-block',
+              }}
+            />
+            {priority}
+          </span>
+        ))}
+
+        <button
+          type="button"
+          onClick={() => setShowColorSettings(!showColorSettings)}
+        >
+          {showColorSettings ? 'Close Settings' : 'Customize Colors'}
+        </button>
+      </div>
+
+      {/* Custom color settings */}
+      {showColorSettings && (
+        <div
+          style={{
+            marginTop: '15px',
+            padding: '20px',
+            border: '1px solid #ccc',
+            borderRadius: '8px',
+            maxWidth: '400px',
+          }}
+        >
+          <h3>Priority Color Settings</h3>
+
+          {Object.entries(priorityColors).map(([priority, color]) => (
+            <div
+              key={priority}
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginBottom: '12px',
+              }}
+            >
+              <label htmlFor={`color-${priority}`}>
+                {priority}
+              </label>
+
+              <input
+                id={`color-${priority}`}
+                type="color"
+                value={color}
+                onChange={(e) =>
+                  changePriorityColor(priority, e.target.value)
+                }
+              />
+            </div>
+          ))}
+
+          <button
+            type="button"
+            onClick={() =>
+              setPriorityColors({
+                Critical: '#dc2626',
+                Standard: '#f97316',
+                Minor: '#eab308',
+              })
+            }
+          >
+            Reset to Default
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+// Professor calendar
+function ProfessorView({ events, setEvents }) {
+  return (
+    <div>
+      <h2>Professor Calendar</h2>
+
+      <div style={{ height: '700px' }}>
+        <Scheduler
+          defaultEvents={events}
+          onEventsChange={setEvents}
+        />
+      </div>
+    </div>
+  );
+}
+
+// Assignment priority legend
+function PriorityLegend() {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        gap: '15px',
+        marginTop: '20px',
+        marginBottom: '20px',
+        alignItems: 'center',
+      }}
+    >
+      <strong>Assignment Priority:</strong>
+
+      <span style={{ color: '#dc2626' }}>
+        Critical
+      </span>
+
+      <span style={{ color: '#d97706' }}>
+        Standard
+      </span>
+
+      <span style={{ color: '#16a34a' }}>
+        Minor
+      </span>
+    </div>
+  );
+}
+
+// Main application
 function App() {
   const [view, setView] = useState('student');
   const [events, setEvents] = useState(sampleEvents);
@@ -70,44 +254,16 @@ function App() {
         </button>
       </div>
 
-      <h2>
-        {view === 'student'
-          ? 'Student Calendar'
-          : 'Professor Calendar'}
-      </h2>
-
-      <div style={{ height: '700px' }}>
-        <Scheduler
-          key={view}
-          defaultEvents={events}
-          onEventsChange={(nextEvents) => {
-            if (view === 'professor') {
-              setEvents(nextEvents);
-            }
-          }}
+      {view === 'student' ? (
+        <StudentView events={events} />
+      ) : (
+        <ProfessorView
+          events={events}
+          setEvents={setEvents}
         />
-      </div>
+      )}
+
     </div>
-    <div style={{
-  display: 'flex',
-  gap: '15px',
-  marginBottom: '20px',
-  alignItems: 'center'
-}}>
-  <strong>Assignment Priority:</strong>
-
-  <span style={{ color: '#dc2626' }}>
-     Critical
-  </span>
-
-  <span style={{ color: '#d97706' }}>
-     Standard
-  </span>
-
-  <span style={{ color: '#16a34a' }}>
-     Minor
-  </span>
-</div>
   );
 }
 

@@ -3,12 +3,35 @@ import { useState } from 'react';
 import { Scheduler } from 'calendarkit-pro';
 
 const sampleEvents = [
+  {id: '1', 
+   title: 'HCI Project Due',
+   start: new Date(2026, 10, 12),
+   end: new Date(2026, 10, 13),
+   allDay: true,
+   priority: 'Critical',
+  },
+  {
+    id: '2',
+    title: 'Networking Exam',
+    start: new Date(2026, 10, 16),
+    end: new Date(2026, 10, 17),
+    allDay: true,
+    priority: 'Critical',
+  },
   {
     id: '1',
     title: 'HCI Project Due',
     start: new Date(2026, 10, 12),
     end: new Date(2026, 10, 13),
     allDay: true,
+  },
+  {
+    id: '3',
+    title: 'Game Programming Assignment',
+    start: new Date(2026, 10, 19),
+    end: new Date(2026, 10, 20),
+    allDay: true,
+    priority: 'Standard',
   },
   {
     id: '2',
@@ -24,7 +47,7 @@ const sampleEvents = [
     end: new Date(2026, 10, 20),
     allDay: true,
   },
-];
+]; 
 
 function App() {
   const [view, setView] = useState('student');

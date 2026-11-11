@@ -184,38 +184,53 @@ function StudentView({ events }) {
       </div>
       
       
-{/* Calendar and collapsible upcoming assignments sidebar */}
+{/* Calendar and upcoming assignments */}
 <div
   style={{
     display: 'flex',
-    gap: '15px',
+    gap: '20px',
     height: '700px',
     width: '100%',
     minWidth: 0,
+    alignItems: 'stretch',
   }}
 >
-  {/* Main calendar */}
-  <div style={{ flex: 1, minWidth: 0 }}>
+
+{/* Main calendar */}
+<div
+  style={{
+    flex: 1,
+    minWidth: 0,
+    backgroundColor: '#ffffff',
+    border: '1px solid #e2e8f0',
+    borderRadius: '8px',
+    padding: '12px',
+    boxShadow: '0 1px 3px rgba(18,39,74,0.12)',
+  }}
+>
+
+  <div style={{ height: '100%', width: '100%' }}>
     <Scheduler
       events={filteredEvents}
       readOnly={true}
       layout="focus"
     />
   </div>
-
+</div>
   
 {/* Collapsible upcoming assignments sidebar */}
 <div
   style={{
     width: showAgenda ? '260px' : '40px',
     flexShrink: 0,
+    backgroundColor: '#ffffff',
     border: '1px solid #e2e8f0',
     borderRadius: '8px',
-    backgroundColor: '#f8fafc',
     padding: showAgenda ? '12px' : '6px',
+    boxShadow: '0 1px 3px rgba(18,39,74,0.12)',
     overflowY: 'auto',
     transition: 'width 0.2s ease',
-  }}
+}}
 >
   {/* Header with collapse/expand arrow */}
   <div
@@ -452,13 +467,12 @@ function App() {
   const [events, setEvents] = useState(sampleEvents);
 
   return (
-  <div
-    className="card"
-    style={{
-      width: '100%',
-      minWidth: 0,
-    }}
-  > 
+    <div
+      style={{
+        width: '100%',
+        minWidth: 0,
+      }}
+    >
       <h1>Folio Academic Calendar</h1>
 
       <div style={{ marginBottom: '20px' }}>

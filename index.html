@@ -92,8 +92,8 @@ var tabs=document.getElementById('tabs');
 function drawTabs(active){tabs.textContent='';terms.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='tab'+(t===active?' active':'');b.textContent=t;b.onclick=function(){drawTabs(t)};tabs.appendChild(b)})}
 drawTabs('Fall 2026');
       </script>
+         <div id="root"></div>
     </main>
-    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

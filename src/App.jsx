@@ -331,7 +331,13 @@ function App() {
   const [events, setEvents] = useState(sampleEvents);
 
   return (
-    <div style={{ padding: '20px' }}>
+  <div
+    className="card"
+    style={{
+      width: '100%',
+      minWidth: 0,
+    }}
+  > 
       <h1>Folio Academic Calendar</h1>
 
       <div style={{ marginBottom: '20px' }}>

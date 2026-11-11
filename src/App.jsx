@@ -127,7 +127,8 @@ const sampleEvents = [
 function StudentView({ events }) {
   const [selectedCourse, setSelectedCourse] = useState('all');
   const [showColorSettings, setShowColorSettings] = useState(false);
-
+  const [showAgenda, setShowAgenda] = useState(true);
+  
   // Default priority colors
   const [priorityColors, setPriorityColors] = useState({
     Critical: '#dc2626',
@@ -155,6 +156,11 @@ function StudentView({ events }) {
       color: priorityColors[event.priority] || priorityColors.Standard,
     }));
 
+  // Upcoming assignments
+  const upcomingEvents = filteredEvents
+    .filter((event) => event.start >= new Date())
+    .sort((a, b) => a.start - b.start);
+
   return (
     <div>
       <h2>Student Calendar</h2>
@@ -177,15 +183,130 @@ function StudentView({ events }) {
         </select>
       </div>
       
-      <div style={{ height: '700px', width: '100%' }}>
-        <Scheduler
-          events={filteredEvents}
-          readOnly={true}
-          layout="focus"
-        />
-      </div>
+      
+{/* Calendar and collapsible upcoming assignments sidebar */}
+<div
+  style={{
+    display: 'flex',
+    gap: '15px',
+    height: '700px',
+    width: '100%',
+    minWidth: 0,
+  }}
+>
+  {/* Main calendar */}
+  <div style={{ flex: 1, minWidth: 0 }}>
+    <Scheduler
+      events={filteredEvents}
+      readOnly={true}
+      layout="focus"
+    />
+  </div>
 
-      {/* legend for priority */}
+  
+{/* Collapsible upcoming assignments sidebar */}
+<div
+  style={{
+    width: showAgenda ? '260px' : '40px',
+    flexShrink: 0,
+    border: '1px solid #e2e8f0',
+    borderRadius: '8px',
+    backgroundColor: '#f8fafc',
+    padding: showAgenda ? '12px' : '6px',
+    overflowY: 'auto',
+    transition: 'width 0.2s ease',
+  }}
+>
+  {/* Header with collapse/expand arrow */}
+  <div
+    style={{
+      display: 'flex',
+      justifyContent: showAgenda ? 'space-between' : 'center',
+      alignItems: 'center',
+      marginBottom: showAgenda ? '15px' : '0',
+      gap: '8px',
+    }}
+  >
+    {showAgenda && (
+      <h3 style={{ margin: 0, fontSize: '16px' }}>
+        Upcoming Assignments
+      </h3>
+    )}
+
+    <button
+      type="button"
+      onClick={() => setShowAgenda(!showAgenda)}
+      title={showAgenda ? 'Collapse sidebar' : 'Expand sidebar'}
+      aria-label={showAgenda ? 'Collapse sidebar' : 'Expand sidebar'}
+      style={{
+        background: 'transparent',
+        border: 'none',
+        cursor: 'pointer',
+        fontSize: '20px',
+        padding: '2px',
+        color: '#475569',
+      }}
+    >
+      {showAgenda ? '❯' : '❮'}
+    </button>
+  </div>
+
+  {/* Assignment list */}
+  {showAgenda && (
+    <>
+      {upcomingEvents.length === 0 ? (
+        <p style={{ color: '#64748b' }}>
+          No upcoming assignments.
+        </p>
+      ) : (
+        upcomingEvents.map((event) => (
+          <div
+            key={event.id}
+            style={{
+              backgroundColor: '#ffffff',
+              borderLeft: `5px solid ${event.color}`,
+              padding: '10px',
+              marginBottom: '10px',
+              borderRadius: '5px',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+            }}
+          >
+            <strong>{event.title}</strong>
+
+            <div
+              style={{
+                fontSize: '13px',
+                color: '#64748b',
+                marginTop: '5px',
+              }}
+            >
+              {event.course}
+            </div>
+
+            <div style={{ fontSize: '13px', marginTop: '5px' }}>
+              Due: {event.start.toLocaleDateString()}
+            </div>
+
+            <div
+              style={{
+                fontSize: '12px',
+                color: event.color,
+                marginTop: '5px',
+                fontWeight: 'bold',
+              }}
+            >
+              {event.priority}
+            </div>
+          </div>
+          ))
+      )}
+    </>
+  )}
+</div> {/* End of upcoming assignments sidebar */}
+
+</div> {/* End of calendar and sidebar container */}
+
+{/* legend for priority */}
       <div
         style={{
           display: 'flex',

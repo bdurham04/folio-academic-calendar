@@ -4,6 +4,8 @@ import { Scheduler } from 'calendarkit-pro';
 
 // Sample assignment data
 const sampleEvents = [
+
+  //CSCI 4439 
   {
     id: '1',
     title: 'HCI Project Due',
@@ -24,12 +26,99 @@ const sampleEvents = [
   },
   {
     id: '3',
-    title: 'Game Programming Assignment',
+    title: 'Standards Paper',
     course: 'CSCI 4439',
     start: new Date(2026, 10, 19),
     end: new Date(2026, 10, 20),
     allDay: true,
     priority: 'Standard',
+  },
+
+  //CSCI 5332
+  {
+    id: '4',
+    title: 'Exam 3',
+    course: 'CSCI 5332',
+    start: new Date(2026, 10, 16),
+    end: new Date(2026, 10, 17),
+    allDay: true,
+    priority: 'Critical',
+  },
+  {
+    id: '5',
+    title: 'Quiz 2',
+    course: 'CSCI 5332',
+    start: new Date(2026, 10, 20),
+    end: new Date(2026, 10, 21),
+    allDay: true,
+    priority: 'Standard',
+  },
+  {
+    id: '6',
+    title: 'Homework 2',
+    course: 'CSCI 5332',
+    start: new Date(2026, 10, 25),
+    end: new Date(2026, 10, 26),
+    allDay: true,
+    priority: 'Minor',
+  },
+  
+  //CSCI 5431
+  {
+    id: '7',
+    title: 'Final Game Project',
+    course: 'CSCI 5431',
+    start: new Date(2026, 11, 3),
+    end: new Date(2026, 11, 4),
+    allDay: true,
+    priority: 'Critical',
+  },
+  {
+    id: '8',
+    title: 'Game Assignment 2',
+    course: 'CSCI 5431',
+    start: new Date(2026, 10, 19),
+    end: new Date(2026, 10, 20),
+    allDay: true,
+    priority: 'Standard',
+  },
+  {
+    id: '9',
+    title: 'Learning Outcomes',
+    course: 'CSCI 5431',
+    start: new Date(2026, 10, 27),
+    end: new Date(2026, 10, 28),
+    allDay: true,
+    priority: 'Standard',
+  },
+
+  //CSCI 2120
+  {
+    id: '10',
+    title: 'Ethics Paper',
+    course: 'CSCI 2120',
+    start: new Date(2026, 11, 1),
+    end: new Date(2026, 11, 2),
+    allDay: true,
+    priority: 'Critical',
+  },
+  {
+    id: '11',
+    title: 'Coding Assignment',
+    course: 'CSCI 2120',
+    start: new Date(2026, 10, 24),
+    end: new Date(2026, 10, 25),
+    allDay: true,
+    priority: 'Standard',
+  },
+  {
+    id: '12',
+    title: 'Discussion Post',
+    course: 'CSCI 2120',
+    start: new Date(2026, 10, 14),
+    end: new Date(2026, 10, 15),
+    allDay: true,
+    priority: 'Minor',
   },
 ];
 
@@ -82,17 +171,21 @@ function StudentView({ events }) {
         >
           <option value="all">All Classes</option>
           <option value="CSCI 4439">CSCI 4439 - HCI</option>
+          <option value="CSCI 5332">CSCI 5332 - Data Communications</option>
+          <option value="CSCI 5431">CSCI 5431 - Game Programming</option>
+          <option value="CSCI 2120">CSCI 2120 - Computer Ethics</option>
         </select>
       </div>
-
-      <div style={{ height: '700px' }}>
+      
+      <div style={{ height: '700px', width: '100%' }}>
         <Scheduler
           events={filteredEvents}
           readOnly={true}
+          layout="focus"
         />
       </div>
 
-      {/* Priority legend */}
+      {/* legend for priority */}
       <div
         style={{
           display: 'flex',

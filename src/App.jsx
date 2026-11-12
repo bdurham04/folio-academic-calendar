@@ -139,8 +139,8 @@ const classdropdown = [
 
   {
     id:2,
-    classname:"CSCI 5431 - Data Communications",
-    code:"CSCI 5322",
+    classname:"CSCI 5332 - Data Communications",
+    code:"CSCI 5332",
 
   },
 
@@ -477,17 +477,6 @@ function ProfessorView({ events, setEvents }) {
     setselectevent({...selectevent,priority});
   }
 
-  const notificaitonstudents = () => {
-    const thecount = (selectevent.notifcation || 0) + 1;
-    setEvents((previous) =>
-      previous.map((event) => 
-        event.id === selectevent.id 
-        ?{...event,notficationis:true,notfication: thecount} : event
-      )
-  );
-      setselectevent({...selectevent,notficationis:true,notfication:count});
-
-  };
 
 
 

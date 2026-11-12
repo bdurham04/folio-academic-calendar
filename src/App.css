@@ -182,3 +182,147 @@
     border-right-color: var(--border);
   }
 }
+
+/* Student Calendar */
+.course-selector {
+  margin-bottom: 15px;
+}
+
+.student-calendar-layout {
+  display: flex;
+  gap: 20px;
+  height: 700px;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.calendar-card {
+  flex: 1;
+  min-width: 0;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(18, 39, 74, 0.12);
+}
+
+.calendar-content {
+  height: 100%;
+  width: 100%;
+}
+
+/* Upcoming Assignments Sidebar */
+.upcoming-sidebar {
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(18, 39, 74, 0.12);
+  overflow-y: auto;
+  transition: width 0.2s ease;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 2px;
+  color: #475569;
+}
+
+/* Upcoming Assignment Cards */
+.assignment-card {
+  background-color: #ffffff;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.assignment-course {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.assignment-date {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.assignment-priority {
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+/* Priority Legend */
+.priority-legend {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.priority-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.priority-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* Color Customization */
+.color-settings {
+  margin-top: 15px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  max-width: 400px;
+}
+
+.color-setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* Professor Calendar */
+.professor-calendar {
+  height: 700px;
+  width: 100%;
+}
+
+/* Main Application */
+.calendar-app {
+  width: 100%;
+  min-width: 0;
+}
+
+.view-buttons {
+  margin-bottom: 20px;
+}
+
+.professor-button {
+  margin-left: 10px;
+}

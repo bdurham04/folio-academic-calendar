@@ -80,7 +80,7 @@ const [selectedCourse, setSelectedCourse] = useState('');
     <div>
       <h2>Student Calendar</h2>
 
-      <div style={{ marginBottom: '15px' }}>
+      <div className="course-selector">
         <label htmlFor="course-filter">
           Select Class:{' '}
         </label>
@@ -100,31 +100,12 @@ const [selectedCourse, setSelectedCourse] = useState('');
       
       
 {/* Calendar and upcoming assignments */}
-<div
-  style={{
-    display: 'flex',
-    gap: '20px',
-    height: '700px',
-    width: '100%',
-    minWidth: 0,
-    alignItems: 'stretch',
-  }}
->
+<div className="student-calendar-layout">
 
 {/* Main calendar */}
-<div
-  style={{
-    flex: 1,
-    minWidth: 0,
-    backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    borderRadius: '8px',
-    padding: '12px',
-    boxShadow: '0 1px 3px rgba(18,39,74,0.12)',
-  }}
->
+<div className="calendar-card">
 
-  <div style={{ height: '100%', width: '100%' }}>
+  <div className="calendar-content">
     <Scheduler
       events={filteredEvents}
       readOnly={true}
@@ -135,31 +116,23 @@ const [selectedCourse, setSelectedCourse] = useState('');
   
 {/* Collapsible upcoming assignments sidebar */}
 <div
+  className="upcoming-sidebar"
   style={{
     width: showAgenda ? '260px' : '40px',
-    flexShrink: 0,
-    backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    borderRadius: '8px',
     padding: showAgenda ? '12px' : '6px',
-    boxShadow: '0 1px 3px rgba(18,39,74,0.12)',
-    overflowY: 'auto',
-    transition: 'width 0.2s ease',
-}}
+  }}
 >
   {/* Header with collapse/expand arrow */}
   <div
+    className="sidebar-header"
     style={{
-      display: 'flex',
       justifyContent: showAgenda ? 'space-between' : 'center',
-      alignItems: 'center',
       marginBottom: showAgenda ? '15px' : '0',
-      gap: '8px',
     }}
   >
     {showAgenda && (
-      <h3 style={{ margin: 0, fontSize: '16px' }}>
-        Upcoming Assignments
+    <h3 className="sidebar-title">
+          Upcoming Assignments
       </h3>
     )}
 
@@ -168,14 +141,7 @@ const [selectedCourse, setSelectedCourse] = useState('');
       onClick={() => setShowAgenda(!showAgenda)}
       title={showAgenda ? 'Collapse sidebar' : 'Expand sidebar'}
       aria-label={showAgenda ? 'Collapse sidebar' : 'Expand sidebar'}
-      style={{
-        background: 'transparent',
-        border: 'none',
-        cursor: 'pointer',
-        fontSize: '20px',
-        padding: '2px',
-        color: '#475569',
-      }}
+      className="sidebar-toggle"
     >
       {showAgenda ? '❯' : '❮'}
     </button>
@@ -192,43 +158,27 @@ const [selectedCourse, setSelectedCourse] = useState('');
         upcomingEvents.map((event) => (
           <div
             key={event.id}
-            style={{
-              backgroundColor: '#ffffff',
-              borderLeft: `5px solid ${event.color}`,
-              padding: '10px',
-              marginBottom: '10px',
-              borderRadius: '5px',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-            }}
+            className="assignment-card"
+            style={{ borderLeft: `5px solid ${event.color}` }}
           >
             <strong>{event.title}</strong>
 
-            <div
-              style={{
-                fontSize: '13px',
-                color: '#64748b',
-                marginTop: '5px',
-              }}
-            >
-              {event.course}
+            <div className="assignment-course">
+              {event.course}    
             </div>
 
-            <div style={{ fontSize: '13px', marginTop: '5px' }}>
+            <div className="assignment-date">
               Due: {event.start.toLocaleDateString()}
             </div>
 
             <div
-              style={{
-                fontSize: '12px',
-                color: event.color,
-                marginTop: '5px',
-                fontWeight: 'bold',
-              }}
+              className="assignment-priority"
+              style={{ color: event.color }}
             >
               {event.priority}
             </div>
           </div>
-          ))
+        ))
       )}
     </>
   )}
@@ -237,30 +187,14 @@ const [selectedCourse, setSelectedCourse] = useState('');
 </div> {/* End of calendar and sidebar container */}
 
 {/* legend for priority */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '20px',
-          alignItems: 'center',
-          marginTop: '20px',
-          flexWrap: 'wrap',
-        }}
-      >
+      <div className="priority-legend">
         <strong>Assignment Priority:</strong>
 
         {Object.entries(priorityColors).map(([priority, color]) => (
-          <span
-            key={priority}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
+          <span key={priority} className="priority-item">
             <span
-              style={{
-                backgroundColor: color,
-                width: '14px',
-                height: '14px',
-                borderRadius: '4px',
-                display: 'inline-block',
-              }}
+              className="priority-color"
+              style={{ backgroundColor: color }}
             />
             {priority}
           </span>
@@ -275,51 +209,35 @@ const [selectedCourse, setSelectedCourse] = useState('');
       </div>
 
       {/* Custom color settings */}
-      {showColorSettings && (
-        <div
-          style={{
-            marginTop: '15px',
-            padding: '20px',
-            border: '1px solid #ccc',
-            borderRadius: '8px',
-            maxWidth: '400px',
-          }}
-        >
-          <h3>Priority Color Settings</h3>
+    {showColorSettings && (
+      <div className="color-settings">
+        <h3>Priority Color Settings</h3>
 
-          {Object.entries(priorityColors).map(([priority, color]) => (
-            <div
-              key={priority}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '12px',
-              }}
-            >
-              <label htmlFor={`color-${priority}`}>
-                {priority}
-              </label>
+        {Object.entries(priorityColors).map(([priority, color]) => (
+          <div key={priority} className="color-setting-row">
+            <label htmlFor={`color-${priority}`}>
+              {priority}
+            </label>
 
-              <input
-                id={`color-${priority}`}
-                type="color"
-                value={color}
-                onChange={(e) =>
-                  changePriorityColor(priority, e.target.value)
-                }
-              />
-            </div>
-          ))}
+            <input
+              id={`color-${priority}`}
+              type="color"
+              value={color}
+              onChange={(e) =>
+              changePriorityColor(priority, e.target.value)
+              }
+            />
+          </div>
+        ))}
 
-          <button
-            type="button"
-            onClick={() => setPriorityColors({ ...defaultPriorityColors })}
-          >
-            Reset to Default
-          </button>
-        </div>
-      )}
+    <button
+      type="button"
+      onClick={() => setPriorityColors({ ...defaultPriorityColors })}
+    >
+      Reset to Default
+    </button>
+  </div>
+)}
     </div>
   );
 }
@@ -355,8 +273,7 @@ function ProfessorView({ events, setEvents, priorityColors }) {
        ))}
       </select>
 
-      <div style={{ height: '700px', width: '100%' }}>
-        <Scheduler
+        <div className="professor-calendar">        <Scheduler
           events={visiblecourses}
           layout="focus"
           onEventClick={(informationclicked) => setselectevent(informationclicked)}
@@ -405,22 +322,17 @@ function App() {
   const [priorityColors, setPriorityColors] = useState(defaultPriorityColors);
 
   return (
-    <div
-      style={{
-        width: '100%',
-        minWidth: 0,
-      }}
-    >
+    <div className="calendar-app">
       <h1>Folio Academic Calendar</h1>
 
-      <div style={{ marginBottom: '20px' }}>
+      <div className="view-buttons">
         <button onClick={() => setView('student')}>
           Student View
         </button>
 
         <button
-          onClick={() => setView('professor')}
-          style={{ marginLeft: '10px' }}
+          className="professor-button"
+        onClick={() => setView('professor')}
         >
           Professor View
         </button>

@@ -5,9 +5,95 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>folio-academic-calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      *{box-sizing:border-box}
+body{margin:0;font-family:Lato,'Segoe UI',Arial,sans-serif;color:#1c2530;background:#f1f4f7}
+a{color:#0b5cab;text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:#fff;border-top:4px solid #12274a}
+.topbar-inner,.nav-inner,.content{max-width:1170px;margin:0 auto;padding-left:20px;padding-right:20px}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.logo{font-family:Georgia,serif;font-size:30px;font-weight:700;color:#12274a}
+.user{display:flex;align-items:center;gap:10px;font-size:14px}
+.avatar{background:#3b2f7a;color:#fff;font-weight:700;border-radius:6px;padding:10px}
+.nav{background:#fff;border-top:1px solid #dde3ea;border-bottom:1px solid #dde3ea}
+.nav-inner{display:flex;gap:22px;flex-wrap:wrap}
+.nav a{color:#1c2530;padding:16px 0;font-size:17px}
+.content{padding-top:24px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 3px rgba(18,39,74,.12)}
+.card-title{font-size:16px;font-weight:900;margin:0 0 12px}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.tabs{display:flex;gap:24px;border-bottom:1px solid #dde3ea;margin-bottom:24px;flex-wrap:wrap}
+.tab{background:none;border:0;font:inherit;font-size:16px;padding:8px 4px;cursor:pointer;color:#1c2530;border-bottom:3px solid transparent}
+.tab.active{border-bottom-color:#0b5cab}
+.course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.course{border:1px solid #dde3ea;border-radius:6px;overflow:hidden;color:#1c2530;display:block}
+.course:hover{border-color:#0b5cab;text-decoration:none}
+.course-img{height:122px}
+.i1{background:radial-gradient(circle at 30% 40%,#e84c8a,#b01f5d 60%,#5a8a3a)}
+.i2{background:linear-gradient(135deg,#1b2a4a,#c8622a 55%,#f0a060)}
+.i3{background:linear-gradient(180deg,#9db7c9,#4e7a5c 60%,#1f3d2b)}
+.i4{background:linear-gradient(135deg,#12606a,#1d8a96 60%,#0b3b45)}
+.course-body{padding:14px 16px 16px}
+.course-title{font-size:18px;line-height:1.5}
+.course-meta{font-size:12px;color:#46515d;margin-top:8px}
+.view-all{display:inline-block;margin-top:18px;font-size:17px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.seg{display:inline-flex;border:1px solid #9aa7b5;border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;background:#fff;border:0;padding:10px 14px;cursor:pointer;color:#1c2530}
+.seg button.on{background:#12274a;color:#fff;font-weight:700}
+.cal-sub{font-size:14px;color:#46515d;margin:0 0 12px}
+.cal-nav{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cal-nav button{font:inherit;border:1px solid #9aa7b5;background:#fff;border-radius:6px;padding:8px 12px;cursor:pointer}
+.cal-nav b{font-size:18px;min-width:150px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #dde3ea;border-left:1px solid #dde3ea}
+.cal>*{border-right:1px solid #dde3ea;border-bottom:1px solid #dde3ea}
+.dow{background:#f6f8fa;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#46515d;padding:8px}
+.day{min-height:104px;padding:6px;display:flex;flex-direction:column;gap:4px;background:#fff;font-size:13px;font-weight:700}
+.day.out{background:#f6f8fa;color:#6b7683}
+.day.pro{cursor:pointer}
+.day.pro:hover{background:#e8f1fb}
+.ev{font-size:12px;font-weight:700;background:#12274a;color:#fff;border-radius:4px;padding:4px 6px;line-height:1.25;text-align:left;border:0;font-family:inherit}
+.hint{font-size:13px;color:#46515d;margin:10px 0 0}
+.ann-title{font-size:26px;font-weight:400;color:#0b5cab;margin:0 0 8px}
+.res-title{font-size:20px;margin:16px 0 6px}
+.muted{font-size:13px;color:#46515d}
+@media (max-width:1000px){.course-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+@media (max-width:560px){.course-grid{grid-template-columns:1fr}.day{min-height:70px}}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <header class="topbar"><div class="topbar-inner"><div class="logo">folio</div><div class="user"><span class="avatar">SN</span><span>Student Name</span></div></div></header>
+<nav class="nav"><div class="nav-inner"><a href="#">Help and Support</a><a href="#">Email</a><a href="#">Discover Search</a><a href="#">My Media</a><a href="#">Virtual Lab</a></div></nav>
+
+    <main class="content">
+      <section class="card">
+        <h2 class="card-title">My Courses</h2>
+        <div class="tabs" id="tabs"></div>
+        <div class="course-grid">
+          <a class="course" href="#"><div class="course-img i1"></div><div class="course-body"><div class="course-title">Fall 2026 - Data Communications and Networking (CSCI-5332-A-B)</div><div class="course-meta">X2688372083721 • Fall 2026</div></div></a>
+<a class="course" href="#"><div class="course-img i2"></div><div class="course-body"><div class="course-title">Fall 2026 - Computer Ethics (CSCI-2120-A-B)</div><div class="course-meta">X2688370783708 • Fall 2026</div></div></a>
+<a class="course" href="#"><div class="course-img i3"></div><div class="course-body"><div class="course-title">Fall 2026 - Human Computer Interaction (CSCI-4235-O1E)</div><div class="course-meta">202608 CSCI-4235-O1E • Fall 2026</div></div></a>
+<a class="course" href="#"><div class="course-img i4"></div><div class="course-body"><div class="course-title">Fall 2026 - Game Programming (CSCI-5431-O1E)</div><div class="course-meta">202608 CSCI-4330-O1E • Fall 2026</div></div></a>
+        </div>
+        <a class="view-all" href="#">View All Courses (4)</a>
+      </section>
+
+       <script>
+        var terms=['All','Fall 2026','Spring 2026','Spring 2027','Summer 2026'];
+var tabs=document.getElementById('tabs');
+function drawTabs(active){tabs.textContent='';terms.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='tab'+(t===active?' active':'');b.textContent=t;b.onclick=function(){drawTabs(t)};tabs.appendChild(b)})}
+drawTabs('Fall 2026');
+      </script>
+         <div id="root"></div>
+    </main>
     <script type="module" src="/src/main.jsx"></script>
+    <div class="two-col">
+        <section class="card"><h2 class="card-title">Announcements</h2><h3 class="ann-title">YuJa’s Panorama LMS Accessibility Platform Now Available in Folio</h3><p class="muted">Posted Feb 17, 2026 11:59 AM</p>
+          <p>YuJa’s Panorama LMS Accessibility Platform has been integrated into Folio course spaces to offer students alternative formats to support different learning styles.</p></section>
+          <section class="card"><h2 class="card-title">Student Resources</h2><h3 class="res-title" style="margin-top:0">Get Help with Folio:</h3><a href="#">MyHelp Support</a><br><a href="#">helpdesk@georgiasouthern.edu</a>
+            <h3 class="res-title">Other Resources:</h3><a href="#">Training and Support</a><br><a href="#">Online Library Resources</a><br><a href="#">Discover Search</a></section>
+      </div>
   </body>
 </html>

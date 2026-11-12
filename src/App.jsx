@@ -1,33 +1,129 @@
-import { useState } from 'react';
-import { Scheduler } from 'calendarkit-pro';
-import './App.css';
+import { useState } from "react";
+import { Scheduler } from "calendarkit-pro";
+import "./App.css";
 
 const sampleEvents = [
   // CSCI 4439 - HCI
-  { id: '1', title: 'HCI Project Due', course: 'CSCI 4439', start: new Date(2026, 10, 12), end: new Date(2026, 10, 13), allDay: true, priority: 'Critical' },
-  { id: '2', title: 'Networking Exam', course: 'CSCI 4439', start: new Date(2026, 10, 16), end: new Date(2026, 10, 17), allDay: true, priority: 'Critical' },
-  { id: '3', title: 'Standards Paper', course: 'CSCI 4439', start: new Date(2026, 10, 19), end: new Date(2026, 10, 20), allDay: true, priority: 'Standard' },
+  {
+    id: "1",
+    title: "HCI Project Due",
+    course: "CSCI 4439",
+    start: new Date(2026, 10, 12),
+    end: new Date(2026, 10, 13),
+    allDay: true,
+    priority: "Critical",
+  },
+  {
+    id: "2",
+    title: "Networking Exam",
+    course: "CSCI 4439",
+    start: new Date(2026, 10, 16),
+    end: new Date(2026, 10, 17),
+    allDay: true,
+    priority: "Critical",
+  },
+  {
+    id: "3",
+    title: "Standards Paper",
+    course: "CSCI 4439",
+    start: new Date(2026, 10, 19),
+    end: new Date(2026, 10, 20),
+    allDay: true,
+    priority: "Standard",
+  },
 
   // CSCI 5332 - Data Communications
-  { id: '4', title: 'Exam 3', course: 'CSCI 5332', start: new Date(2026, 10, 16), end: new Date(2026, 10, 17), allDay: true, priority: 'Critical' },
-  { id: '5', title: 'Quiz 2', course: 'CSCI 5332', start: new Date(2026, 10, 20), end: new Date(2026, 10, 21), allDay: true, priority: 'Standard' },
-  { id: '6', title: 'Homework 2', course: 'CSCI 5332', start: new Date(2026, 10, 25), end: new Date(2026, 10, 26), allDay: true, priority: 'Minor' },
+  {
+    id: "4",
+    title: "Exam 3",
+    course: "CSCI 5332",
+    start: new Date(2026, 10, 16),
+    end: new Date(2026, 10, 17),
+    allDay: true,
+    priority: "Critical",
+  },
+  {
+    id: "5",
+    title: "Quiz 2",
+    course: "CSCI 5332",
+    start: new Date(2026, 10, 20),
+    end: new Date(2026, 10, 21),
+    allDay: true,
+    priority: "Standard",
+  },
+  {
+    id: "6",
+    title: "Homework 2",
+    course: "CSCI 5332",
+    start: new Date(2026, 10, 25),
+    end: new Date(2026, 10, 26),
+    allDay: true,
+    priority: "Minor",
+  },
 
   // CSCI 5431 - Game Programming
-  { id: '7', title: 'Final Game Project', course: 'CSCI 5431', start: new Date(2026, 11, 3), end: new Date(2026, 11, 4), allDay: true, priority: 'Critical' },
-  { id: '8', title: 'Game Assignment 2', course: 'CSCI 5431', start: new Date(2026, 10, 19), end: new Date(2026, 10, 20), allDay: true, priority: 'Standard' },
-  { id: '9', title: 'Learning Outcomes', course: 'CSCI 5431', start: new Date(2026, 10, 27), end: new Date(2026, 10, 28), allDay: true, priority: 'Standard' },
+  {
+    id: "7",
+    title: "Final Game Project",
+    course: "CSCI 5431",
+    start: new Date(2026, 11, 3),
+    end: new Date(2026, 11, 4),
+    allDay: true,
+    priority: "Critical",
+  },
+  {
+    id: "8",
+    title: "Game Assignment 2",
+    course: "CSCI 5431",
+    start: new Date(2026, 10, 19),
+    end: new Date(2026, 10, 20),
+    allDay: true,
+    priority: "Standard",
+  },
+  {
+    id: "9",
+    title: "Learning Outcomes",
+    course: "CSCI 5431",
+    start: new Date(2026, 10, 27),
+    end: new Date(2026, 10, 28),
+    allDay: true,
+    priority: "Standard",
+  },
 
   // CSCI 2120 - Computer Ethics
-  { id: '10', title: 'Ethics Paper', course: 'CSCI 2120', start: new Date(2026, 11, 1), end: new Date(2026, 11, 2), allDay: true, priority: 'Critical' },
-  { id: '11', title: 'Coding Assignment', course: 'CSCI 2120', start: new Date(2026, 10, 24), end: new Date(2026, 10, 25), allDay: true, priority: 'Standard' },
-  { id: '12', title: 'Discussion Post', course: 'CSCI 2120', start: new Date(2026, 10, 14), end: new Date(2026, 10, 15), allDay: true, priority: 'Minor' },
+  {
+    id: "10",
+    title: "Ethics Paper",
+    course: "CSCI 2120",
+    start: new Date(2026, 11, 1),
+    end: new Date(2026, 11, 2),
+    allDay: true,
+    priority: "Critical",
+  },
+  {
+    id: "11",
+    title: "Coding Assignment",
+    course: "CSCI 2120",
+    start: new Date(2026, 10, 24),
+    end: new Date(2026, 10, 25),
+    allDay: true,
+    priority: "Standard",
+  },
+  {
+    id: "12",
+    title: "Discussion Post",
+    course: "CSCI 2120",
+    start: new Date(2026, 10, 14),
+    end: new Date(2026, 10, 15),
+    allDay: true,
+    priority: "Minor",
+  },
 ];
 
 const defaultPriorityColors = {
-  Critical: '#dc2626',
-  Standard: '#f97316',
-  Minor: '#eab308',
+  Critical: "#dc2626",
+  Standard: "#f97316",
+  Minor: "#eab308",
 };
 
 function getPriorityColor(priority, colors) {
@@ -36,8 +132,8 @@ function getPriorityColor(priority, colors) {
 
 function filterEvents(events, course, colors) {
   return events
-    .filter(event => !course || event.course === course)
-    .map(event => ({
+    .filter((event) => !course || event.course === course)
+    .map((event) => ({
       ...event,
       color: getPriorityColor(event.priority, colors),
     }));
@@ -53,7 +149,7 @@ const classdropdown = [
 
 // Student calendar
 function StudentView({ events, priorityColors, setPriorityColors }) {
-const [selectedCourse, setSelectedCourse] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState("");
   const [showColorSettings, setShowColorSettings] = useState(false);
   const [showAgenda, setShowAgenda] = useState(true);
 
@@ -65,11 +161,7 @@ const [selectedCourse, setSelectedCourse] = useState('');
     }));
   };
 
- const filteredEvents = filterEvents(
-  events,
-  selectedCourse,
-  priorityColors
-);
+  const filteredEvents = filterEvents(events, selectedCourse, priorityColors);
 
   // Upcoming assignments
   const upcomingEvents = filteredEvents
@@ -79,11 +171,8 @@ const [selectedCourse, setSelectedCourse] = useState('');
   return (
     <div>
       <h2>Student Calendar</h2>
-
       <div className="course-selector">
-        <label htmlFor="course-filter">
-          Select Class:{' '}
-        </label>
+        <label htmlFor="course-filter">Select Class: </label>
 
         <select
           id="course-filter"
@@ -97,96 +186,81 @@ const [selectedCourse, setSelectedCourse] = useState('');
           ))}
         </select>
       </div>
-      
-      
-{/* Calendar and upcoming assignments */}
-<div className="student-calendar-layout">
-
-{/* Main calendar */}
-<div className="calendar-card">
-
-  <div className="calendar-content">
-    <Scheduler
-      events={filteredEvents}
-      readOnly={true}
-      layout="focus"
-    />
-  </div>
-</div>
-  
-{/* Collapsible upcoming assignments sidebar */}
-<div
-  className="upcoming-sidebar"
-  style={{
-    width: showAgenda ? '260px' : '40px',
-    padding: showAgenda ? '12px' : '6px',
-  }}
->
-  {/* Header with collapse/expand arrow */}
-  <div
-    className="sidebar-header"
-    style={{
-      justifyContent: showAgenda ? 'space-between' : 'center',
-      marginBottom: showAgenda ? '15px' : '0',
-    }}
-  >
-    {showAgenda && (
-    <h3 className="sidebar-title">
-          Upcoming Assignments
-      </h3>
-    )}
-
-    <button
-      type="button"
-      onClick={() => setShowAgenda(!showAgenda)}
-      title={showAgenda ? 'Collapse sidebar' : 'Expand sidebar'}
-      aria-label={showAgenda ? 'Collapse sidebar' : 'Expand sidebar'}
-      className="sidebar-toggle"
-    >
-      {showAgenda ? '❯' : '❮'}
-    </button>
-  </div>
-
-  {/* Assignment list */}
-  {showAgenda && (
-    <>
-      {upcomingEvents.length === 0 ? (
-        <p style={{ color: '#64748b' }}>
-          No upcoming assignments.
-        </p>
-      ) : (
-        upcomingEvents.map((event) => (
-          <div
-            key={event.id}
-            className="assignment-card"
-            style={{ borderLeft: `5px solid ${event.color}` }}
-          >
-            <strong>{event.title}</strong>
-
-            <div className="assignment-course">
-              {event.course}    
-            </div>
-
-            <div className="assignment-date">
-              Due: {event.start.toLocaleDateString()}
-            </div>
-
-            <div
-              className="assignment-priority"
-              style={{ color: event.color }}
-            >
-              {event.priority}
-            </div>
+      {/* Calendar and upcoming assignments */}
+      <div className="student-calendar-layout">
+        {/* Main calendar */}
+        <div className="calendar-card">
+          <div className="calendar-content">
+            <Scheduler events={filteredEvents} readOnly={true} layout="focus" />
           </div>
-        ))
-      )}
-    </>
-  )}
-</div> {/* End of upcoming assignments sidebar */}
+        </div>
+        {/* Collapsible upcoming assignments sidebar */}
+        <div
+          className="upcoming-sidebar"
+          style={{
+            width: showAgenda ? "260px" : "40px",
+            padding: showAgenda ? "12px" : "6px",
+          }}
+        >
+          {/* Header with collapse/expand arrow */}
+          <div
+            className="sidebar-header"
+            style={{
+              justifyContent: showAgenda ? "space-between" : "center",
+              marginBottom: showAgenda ? "15px" : "0",
+            }}
+          >
+            {showAgenda && (
+              <h3 className="sidebar-title">Upcoming Assignments</h3>
+            )}
 
-</div> {/* End of calendar and sidebar container */}
+            <button
+              type="button"
+              onClick={() => setShowAgenda(!showAgenda)}
+              title={showAgenda ? "Collapse sidebar" : "Expand sidebar"}
+              aria-label={showAgenda ? "Collapse sidebar" : "Expand sidebar"}
+              className="sidebar-toggle"
+            >
+              {showAgenda ? "❯" : "❮"}
+            </button>
+          </div>
 
-{/* legend for priority */}
+          {/* Assignment list */}
+          {showAgenda && (
+            <>
+              {upcomingEvents.length === 0 ? (
+                <p style={{ color: "#64748b" }}>No upcoming assignments.</p>
+              ) : (
+                upcomingEvents.map((event) => (
+                  <div
+                    key={event.id}
+                    className="assignment-card"
+                    style={{ borderLeft: `5px solid ${event.color}` }}
+                  >
+                    <strong>{event.title}</strong>
+
+                    <div className="assignment-course">{event.course}</div>
+
+                    <div className="assignment-date">
+                      Due: {event.start.toLocaleDateString()}
+                    </div>
+
+                    <div
+                      className="assignment-priority"
+                      style={{ color: event.color }}
+                    >
+                      {event.priority}
+                    </div>
+                  </div>
+                ))
+              )}
+            </>
+          )}
+        </div>{" "}
+        {/* End of upcoming assignments sidebar */}
+      </div>{" "}
+      {/* End of calendar and sidebar container */}
+      {/* legend for priority */}
       <div className="priority-legend">
         <strong>Assignment Priority:</strong>
 
@@ -204,79 +278,75 @@ const [selectedCourse, setSelectedCourse] = useState('');
           type="button"
           onClick={() => setShowColorSettings(!showColorSettings)}
         >
-          {showColorSettings ? 'Close Settings' : 'Customize Colors'}
+          {showColorSettings ? "Close Settings" : "Customize Colors"}
         </button>
       </div>
-
       {/* Custom color settings */}
-    {showColorSettings && (
-      <div className="color-settings">
-        <h3>Priority Color Settings</h3>
+      {showColorSettings && (
+        <div className="color-settings">
+          <h3>Priority Color Settings</h3>
 
-        {Object.entries(priorityColors).map(([priority, color]) => (
-          <div key={priority} className="color-setting-row">
-            <label htmlFor={`color-${priority}`}>
-              {priority}
-            </label>
+          {Object.entries(priorityColors).map(([priority, color]) => (
+            <div key={priority} className="color-setting-row">
+              <label htmlFor={`color-${priority}`}>{priority}</label>
 
-            <input
-              id={`color-${priority}`}
-              type="color"
-              value={color}
-              onChange={(e) =>
-              changePriorityColor(priority, e.target.value)
-              }
-            />
-          </div>
-        ))}
+              <input
+                id={`color-${priority}`}
+                type="color"
+                value={color}
+                onChange={(e) => changePriorityColor(priority, e.target.value)}
+              />
+            </div>
+          ))}
 
-    <button
-      type="button"
-      onClick={() => setPriorityColors({ ...defaultPriorityColors })}
-    >
-      Reset to Default
-    </button>
-  </div>
-)}
+          <button
+            type="button"
+            onClick={() => setPriorityColors({ ...defaultPriorityColors })}
+          >
+            Reset to Default
+          </button>
+        </div>
+      )}
     </div>
   );
 }
 
 // Professor calendar
 function ProfessorView({ events, setEvents, priorityColors }) {
-  const [classoption,setoption]= useState("");
-  const [selectevent,setselectevent] = useState(null); //store the selected event store id
+  const [classoption, setoption] = useState("");
+  const [selectevent, setselectevent] = useState(null); //store the selected event store id
 
-  const visiblecourses = filterEvents(
-    events,
-    classoption,
-    priorityColors
-  );
+  const visiblecourses = filterEvents(events, classoption, priorityColors);
 
   const changePriority = (priority) => {
-    setEvents((previous)=> 
-    previous.map((event)=>
-      event.id === selectevent.id ? {...event,priority} :event
-    )); 
-    setselectevent({...selectevent,priority});
-  }
+    setEvents((previous) =>
+      previous.map((event) =>
+        event.id === selectevent.id ? { ...event, priority } : event,
+      ),
+    );
+    setselectevent({ ...selectevent, priority });
+  };
 
   return (
     <div>
       <h2>Professor Calendar</h2>
 
-      <select onChange={(event) => setoption(event.target.value) }>
-       { classdropdown.map((item) =>  (
-        <option key ={item.id} value={item.code}>
-          {item.classname}
-        </option>
-       ))}
+      <select onChange={(event) => setoption(event.target.value)}>
+        {classdropdown.map((item) => (
+          <option key={item.id} value={item.code}>
+            {item.classname}
+          </option>
+        ))}
       </select>
 
-        <div className="professor-calendar">        <Scheduler
+      <div className="professor-calendar">
+        {" "}
+        <Scheduler
           events={visiblecourses}
           layout="focus"
-          onEventClick={(informationclicked) => setselectevent(informationclicked)}
+          onEventClick={(informationclicked) =>
+            setselectevent(informationclicked)
+          }
           onEventsChange={(otherEvents) =>
             setEvents((previous) =>
               classoption === ""
@@ -284,13 +354,13 @@ function ProfessorView({ events, setEvents, priorityColors }) {
                 : [
                     ...previous.filter((event) => event.course !== classoption),
                     ...otherEvents,
-                  ]
+                  ],
             )
           }
         />
       </div>
       <div>
-       {selectevent ? (
+        {selectevent ? (
           <>
             <h3>Selected {selectevent.title}</h3>
             <p>{selectevent.course}</p>
@@ -306,18 +376,16 @@ function ProfessorView({ events, setEvents, priorityColors }) {
             </select>
           </>
         ) : (
-          ''
+          ""
         )}
       </div>
-
-
     </div>
   );
 }
 
 // Main application
 function App() {
-  const [view, setView] = useState('student');
+  const [view, setView] = useState("student");
   const [events, setEvents] = useState(sampleEvents);
   const [priorityColors, setPriorityColors] = useState(defaultPriorityColors);
 
@@ -326,19 +394,17 @@ function App() {
       <h1>Folio Academic Calendar</h1>
 
       <div className="view-buttons">
-        <button onClick={() => setView('student')}>
-          Student View
-        </button>
+        <button onClick={() => setView("student")}>Student View</button>
 
         <button
           className="professor-button"
-        onClick={() => setView('professor')}
+          onClick={() => setView("professor")}
         >
           Professor View
         </button>
       </div>
 
-      {view === 'student' ? (
+      {view === "student" ? (
         <StudentView
           events={events}
           priorityColors={priorityColors}

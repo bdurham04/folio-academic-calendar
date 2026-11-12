@@ -1,178 +1,61 @@
-
 import { useState } from 'react';
 import { Scheduler } from 'calendarkit-pro';
+import './App.css';
 
-// Sample assignment data
 const sampleEvents = [
+  // CSCI 4439 - HCI
+  { id: '1', title: 'HCI Project Due', course: 'CSCI 4439', start: new Date(2026, 10, 12), end: new Date(2026, 10, 13), allDay: true, priority: 'Critical' },
+  { id: '2', title: 'Networking Exam', course: 'CSCI 4439', start: new Date(2026, 10, 16), end: new Date(2026, 10, 17), allDay: true, priority: 'Critical' },
+  { id: '3', title: 'Standards Paper', course: 'CSCI 4439', start: new Date(2026, 10, 19), end: new Date(2026, 10, 20), allDay: true, priority: 'Standard' },
 
-  //CSCI 4439 
-  {
-    id: '1',
-    title: 'HCI Project Due',
-    course: 'CSCI 4439',
-    start: new Date(2026, 10, 12),
-    end: new Date(2026, 10, 13),
-    allDay: true,
-    priority: 'Critical',
-  },
-  {
-    id: '2',
-    title: 'Networking Exam',
-    course: 'CSCI 4439',
-    start: new Date(2026, 10, 16),
-    end: new Date(2026, 10, 17),
-    allDay: true,
-    priority: 'Critical',
-  },
-  {
-    id: '3',
-    title: 'Standards Paper',
-    course: 'CSCI 4439',
-    start: new Date(2026, 10, 19),
-    end: new Date(2026, 10, 20),
-    allDay: true,
-    priority: 'Standard',
-  },
+  // CSCI 5332 - Data Communications
+  { id: '4', title: 'Exam 3', course: 'CSCI 5332', start: new Date(2026, 10, 16), end: new Date(2026, 10, 17), allDay: true, priority: 'Critical' },
+  { id: '5', title: 'Quiz 2', course: 'CSCI 5332', start: new Date(2026, 10, 20), end: new Date(2026, 10, 21), allDay: true, priority: 'Standard' },
+  { id: '6', title: 'Homework 2', course: 'CSCI 5332', start: new Date(2026, 10, 25), end: new Date(2026, 10, 26), allDay: true, priority: 'Minor' },
 
-  //CSCI 5332
-  {
-    id: '4',
-    title: 'Exam 3',
-    course: 'CSCI 5332',
-    start: new Date(2026, 10, 16),
-    end: new Date(2026, 10, 17),
-    allDay: true,
-    priority: 'Critical',
-  },
-  {
-    id: '5',
-    title: 'Quiz 2',
-    course: 'CSCI 5332',
-    start: new Date(2026, 10, 20),
-    end: new Date(2026, 10, 21),
-    allDay: true,
-    priority: 'Standard',
-  },
-  {
-    id: '6',
-    title: 'Homework 2',
-    course: 'CSCI 5332',
-    start: new Date(2026, 10, 25),
-    end: new Date(2026, 10, 26),
-    allDay: true,
-    priority: 'Minor',
-  },
-  
-  //CSCI 5431
-  {
-    id: '7',
-    title: 'Final Game Project',
-    course: 'CSCI 5431',
-    start: new Date(2026, 11, 3),
-    end: new Date(2026, 11, 4),
-    allDay: true,
-    priority: 'Critical',
-  },
-  {
-    id: '8',
-    title: 'Game Assignment 2',
-    course: 'CSCI 5431',
-    start: new Date(2026, 10, 19),
-    end: new Date(2026, 10, 20),
-    allDay: true,
-    priority: 'Standard',
-  },
-  {
-    id: '9',
-    title: 'Learning Outcomes',
-    course: 'CSCI 5431',
-    start: new Date(2026, 10, 27),
-    end: new Date(2026, 10, 28),
-    allDay: true,
-    priority: 'Standard',
-  },
+  // CSCI 5431 - Game Programming
+  { id: '7', title: 'Final Game Project', course: 'CSCI 5431', start: new Date(2026, 11, 3), end: new Date(2026, 11, 4), allDay: true, priority: 'Critical' },
+  { id: '8', title: 'Game Assignment 2', course: 'CSCI 5431', start: new Date(2026, 10, 19), end: new Date(2026, 10, 20), allDay: true, priority: 'Standard' },
+  { id: '9', title: 'Learning Outcomes', course: 'CSCI 5431', start: new Date(2026, 10, 27), end: new Date(2026, 10, 28), allDay: true, priority: 'Standard' },
 
-  //CSCI 2120
-  {
-    id: '10',
-    title: 'Ethics Paper',
-    course: 'CSCI 2120',
-    start: new Date(2026, 11, 1),
-    end: new Date(2026, 11, 2),
-    allDay: true,
-    priority: 'Critical',
-  },
-  {
-    id: '11',
-    title: 'Coding Assignment',
-    course: 'CSCI 2120',
-    start: new Date(2026, 10, 24),
-    end: new Date(2026, 10, 25),
-    allDay: true,
-    priority: 'Standard',
-  },
-  {
-    id: '12',
-    title: 'Discussion Post',
-    course: 'CSCI 2120',
-    start: new Date(2026, 10, 14),
-    end: new Date(2026, 10, 15),
-    allDay: true,
-    priority: 'Minor',
-  },
+  // CSCI 2120 - Computer Ethics
+  { id: '10', title: 'Ethics Paper', course: 'CSCI 2120', start: new Date(2026, 11, 1), end: new Date(2026, 11, 2), allDay: true, priority: 'Critical' },
+  { id: '11', title: 'Coding Assignment', course: 'CSCI 2120', start: new Date(2026, 10, 24), end: new Date(2026, 10, 25), allDay: true, priority: 'Standard' },
+  { id: '12', title: 'Discussion Post', course: 'CSCI 2120', start: new Date(2026, 10, 14), end: new Date(2026, 10, 15), allDay: true, priority: 'Minor' },
 ];
 
+const defaultPriorityColors = {
+  Critical: '#dc2626',
+  Standard: '#f97316',
+  Minor: '#eab308',
+};
+
+function getPriorityColor(priority, colors) {
+  return colors[priority] || colors.Standard;
+}
+
+function filterEvents(events, course, colors) {
+  return events
+    .filter(event => !course || event.course === course)
+    .map(event => ({
+      ...event,
+      color: getPriorityColor(event.priority, colors),
+    }));
+}
+
 const classdropdown = [
-    {
-    id:0,
-    classname:"All Classes",
-    code:"",
-
-  },
-  {
-    id:1,
-    classname:"CSCI 4439-HCI",
-    code:"CSCI 4439",
-
-
-  },
-
-  {
-    id:2,
-    classname:"CSCI 5332 - Data Communications",
-    code:"CSCI 5332",
-
-  },
-
-  {
-    id:3,
-    classname:"CSCI 5431 - Game Programming",
-    code:"CSCI 5431",
-
-  },
-
-  {
-    id:4,
-    classname:"CSCI 2120 - Computer Ethics",
-    code:"CSCI 2120",
-
-  },
-
-]
+  { id: 0, classname: "All Classes", code: "" },
+  { id: 1, classname: "CSCI 4439 - HCI", code: "CSCI 4439" },
+  { id: 2, classname: "CSCI 5332 - Data Communications", code: "CSCI 5332" },
+  { id: 3, classname: "CSCI 5431 - Game Programming", code: "CSCI 5431" },
+  { id: 4, classname: "CSCI 2120 - Computer Ethics", code: "CSCI 2120" },
+];
 
 // Student calendar
-
-function StudentView({ events }) {
-  const [selectedCourse, setSelectedCourse] = useState('all');
+function StudentView({ events, priorityColors, setPriorityColors }) {
+const [selectedCourse, setSelectedCourse] = useState('');
   const [showColorSettings, setShowColorSettings] = useState(false);
   const [showAgenda, setShowAgenda] = useState(true);
-  
-  // Default priority colors
-  const [priorityColors, setPriorityColors] = useState({
-    Critical: '#dc2626',
-    Standard: '#f97316',
-    Minor: '#eab308',
-  });
 
   // Update a priority color
   const changePriorityColor = (priority, color) => {
@@ -182,17 +65,11 @@ function StudentView({ events }) {
     }));
   };
 
-  // Filter assignments by class and apply priority colors
-  const filteredEvents = events
-    .filter(
-      (event) =>
-        selectedCourse === 'all' ||
-        event.course === selectedCourse
-    )
-    .map((event) => ({
-      ...event,
-      color: priorityColors[event.priority] || priorityColors.Standard,
-    }));
+ const filteredEvents = filterEvents(
+  events,
+  selectedCourse,
+  priorityColors
+);
 
   // Upcoming assignments
   const upcomingEvents = filteredEvents
@@ -213,11 +90,11 @@ function StudentView({ events }) {
           value={selectedCourse}
           onChange={(e) => setSelectedCourse(e.target.value)}
         >
-          <option value="all">All Classes</option>
-          <option value="CSCI 4439">CSCI 4439 - HCI</option>
-          <option value="CSCI 5332">CSCI 5332 - Data Communications</option>
-          <option value="CSCI 5431">CSCI 5431 - Game Programming</option>
-          <option value="CSCI 2120">CSCI 2120 - Computer Ethics</option>
+          {classdropdown.map((course) => (
+            <option key={course.id} value={course.code}>
+              {course.classname}
+            </option>
+          ))}
         </select>
       </div>
       
@@ -437,13 +314,7 @@ function StudentView({ events }) {
 
           <button
             type="button"
-            onClick={() =>
-              setPriorityColors({
-                Critical: '#dc2626',
-                Standard: '#f97316',
-                Minor: '#eab308',
-              })
-            }
+            onClick={() => setPriorityColors({ ...defaultPriorityColors })}
           >
             Reset to Default
           </button>
@@ -453,21 +324,16 @@ function StudentView({ events }) {
   );
 }
 
-const priorityOptions = {
-  Critical:'#dc2626',
-  Standard:'#e2df1a',
-  Minor:'#047e33',
-}
-
-
 // Professor calendar
-function ProfessorView({ events, setEvents }) {
+function ProfessorView({ events, setEvents, priorityColors }) {
   const [classoption,setoption]= useState("");
   const [selectevent,setselectevent] = useState(null); //store the selected event store id
 
-  const visiblecourses = events
-  .filter((event)=> classoption=== "" || classoption === event.course)
-  .map((event) => ({...event,color:priorityOptions[event.priority]}));
+  const visiblecourses = filterEvents(
+    events,
+    classoption,
+    priorityColors
+  );
 
   const changePriority = (priority) => {
     setEvents((previous)=> 
@@ -476,12 +342,6 @@ function ProfessorView({ events, setEvents }) {
     )); 
     setselectevent({...selectevent,priority});
   }
-
-
-
-
- 
-
 
   return (
     <div>
@@ -495,20 +355,21 @@ function ProfessorView({ events, setEvents }) {
        ))}
       </select>
 
-
-
-
-
-      <div style={{ height: '700px' }}>
+      <div style={{ height: '700px', width: '100%' }}>
         <Scheduler
           events={visiblecourses}
+          layout="focus"
           onEventClick={(informationclicked) => setselectevent(informationclicked)}
           onEventsChange={(otherEvents) =>
             setEvents((previous) =>
-              classoption == ""
-              ? otherEvents : [...previous.filter((event) => event.course !== classoption),...otherEvents]
-            
-          )}
+              classoption === ""
+                ? otherEvents
+                : [
+                    ...previous.filter((event) => event.course !== classoption),
+                    ...otherEvents,
+                  ]
+            )
+          }
         />
       </div>
       <div>
@@ -520,7 +381,7 @@ function ProfessorView({ events, setEvents }) {
               value={selectevent.priority}
               onChange={(e) => changePriority(e.target.value)}
             >
-              {Object.entries(priorityOptions).map(([name, color]) => (
+              {Object.keys(priorityColors).map((name) => (
                 <option key={name} value={name}>
                   {name}
                 </option>
@@ -537,44 +398,11 @@ function ProfessorView({ events, setEvents }) {
   );
 }
 
-// Assignment priority legend
-function PriorityLegend() {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        gap: '15px',
-        marginTop: '20px',
-        marginBottom: '20px',
-        alignItems: 'center',
-      }}
-    >
-      <strong>Assignment Priority:</strong>
-
-      <span style={{ color: '#dc2626' }}>
-        Critical
-      </span>
-
-      <span style={{ color: '#d97706' }}>
-        Standard
-      </span>
-
-      <span style={{ color: '#16a34a' }}>
-        Minor
-      </span>
-    </div>
-  );
-}
-
 // Main application
 function App() {
   const [view, setView] = useState('student');
   const [events, setEvents] = useState(sampleEvents);
-  const [classoption,setoption]= useState("");
-  const [priorityOption,setpriorityOption] = useState("");
-  const [selectevent,setselectevent] = useState(null); //store the selected event store id
-
-
+  const [priorityColors, setPriorityColors] = useState(defaultPriorityColors);
 
   return (
     <div
@@ -599,14 +427,18 @@ function App() {
       </div>
 
       {view === 'student' ? (
-        <StudentView events={events} />
+        <StudentView
+          events={events}
+          priorityColors={priorityColors}
+          setPriorityColors={setPriorityColors}
+        />
       ) : (
         <ProfessorView
           events={events}
           setEvents={setEvents}
+          priorityColors={priorityColors}
         />
       )}
-
     </div>
   );
 }

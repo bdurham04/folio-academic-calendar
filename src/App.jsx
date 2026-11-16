@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Scheduler } from "calendarkit-pro";
 import "./App.css";
+import FolioPage from "./FolioPage.jsx";
 
 const sampleEvents = [
   // CSCI 4439 - HCI
@@ -390,34 +391,43 @@ function App() {
   const [priorityColors, setPriorityColors] = useState(defaultPriorityColors);
 
   return (
-    <div className="calendar-app">
-      <h1>Folio Academic Calendar</h1>
+    <FolioPage role={view}>
+      <div className="calendar-app">
+        <div className="view-buttons" role="group" aria-label="Choose calendar view">
+          <button
+            type="button"
+            className={`view-button${view === "student" ? " active" : ""}`}
+            aria-pressed={view === "student"}
+            onClick={() => setView("student")}
+          >
+            Student View
+          </button>
 
-      <div className="view-buttons">
-        <button onClick={() => setView("student")}>Student View</button>
+          <button
+            type="button"
+            className={`view-button${view === "professor" ? " active" : ""}`}
+            aria-pressed={view === "professor"}
+            onClick={() => setView("professor")}
+          >
+            Professor View
+          </button>
+        </div>
 
-        <button
-          className="professor-button"
-          onClick={() => setView("professor")}
-        >
-          Professor View
-        </button>
+        {view === "student" ? (
+          <StudentView
+            events={events}
+            priorityColors={priorityColors}
+            setPriorityColors={setPriorityColors}
+          />
+        ) : (
+          <ProfessorView
+            events={events}
+            setEvents={setEvents}
+            priorityColors={priorityColors}
+          />
+        )}
       </div>
-
-      {view === "student" ? (
-        <StudentView
-          events={events}
-          priorityColors={priorityColors}
-          setPriorityColors={setPriorityColors}
-        />
-      ) : (
-        <ProfessorView
-          events={events}
-          setEvents={setEvents}
-          priorityColors={priorityColors}
-        />
-      )}
-    </div>
+    </FolioPage>
   );
 }
 
